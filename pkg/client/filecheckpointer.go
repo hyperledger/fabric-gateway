@@ -38,13 +38,13 @@ func NewFileCheckpointer(name string) (*FileCheckpointer, error) {
 	if fileInfo, err := file.Stat(); err == nil && fileInfo.Size() > 0 {
 		decoder := json.NewDecoder(file)
 		if err := decoder.Decode(checkpointer.state); err != nil {
-			file.Close()
+			_ = file.Close()
 			return nil, err
 		}
 	}
 
 	if err := checkpointer.save(); err != nil {
-		file.Close()
+		_ = file.Close()
 		return nil, err
 	}
 
