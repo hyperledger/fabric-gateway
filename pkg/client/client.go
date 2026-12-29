@@ -100,8 +100,7 @@ func (client *gatewayClient) BlockEvents(ctx context.Context, in *common.Envelop
 	}
 
 	if err := deliverClient.Send(in); err != nil {
-		finishFailedStream(err, deliverClient.Recv)
-		return nil, err
+		return nil, finishFailedStream(err, deliverClient.Recv)
 	}
 
 	return deliverClient, nil
@@ -114,8 +113,7 @@ func (client *gatewayClient) FilteredBlockEvents(ctx context.Context, in *common
 	}
 
 	if err := deliverClient.Send(in); err != nil {
-		finishFailedStream(err, deliverClient.Recv)
-		return nil, err
+		return nil, finishFailedStream(err, deliverClient.Recv)
 	}
 
 	return deliverClient, nil
@@ -128,8 +126,7 @@ func (client *gatewayClient) BlockAndPrivateDataEvents(ctx context.Context, in *
 	}
 
 	if err := deliverClient.Send(in); err != nil {
-		finishFailedStream(err, deliverClient.Recv)
-		return nil, err
+		return nil, finishFailedStream(err, deliverClient.Recv)
 	}
 
 	return deliverClient, nil
@@ -137,15 +134,15 @@ func (client *gatewayClient) BlockAndPrivateDataEvents(ctx context.Context, in *
 
 // finishFailedStream releases a stream that is being discarded because Send failed. gRPC finishes the stream itself for
 // most Send errors, but io.EOF means that the stream status has not been read yet, and the stream resources are held
-// until Recv returns an error.
-func finishFailedStream[T any](sendErr error, recv func() (T, error)) {
+// until Recv returns an error. It returns the stream error for io.EOF, so the caller sees the underlying cause.
+func finishFailedStream[T any](sendErr error, recv func() (T, error)) error {
 	if !errors.Is(sendErr, io.EOF) {
-		return
+		return sendErr
 	}
 
 	for {
 		if _, err := recv(); err != nil {
-			return
+			return err
 		}
 	}
 }

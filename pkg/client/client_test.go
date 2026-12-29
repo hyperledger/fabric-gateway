@@ -5,7 +5,6 @@ package client
 
 import (
 	"context"
-	"io"
 	"net"
 	"testing"
 	"time"
@@ -100,13 +99,13 @@ func TestDeliverStreamFinishedWhenSendFails(t *testing.T) {
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
-			ctx, cancel := context.WithCancel(context.Background())
+			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 			defer cancel()
 
 			finished := false
 			err := events(ctx, grpc.OnFinish(func(error) { finished = true }))
 
-			require.ErrorIs(t, err, io.EOF)
+			require.Equal(t, codes.PermissionDenied, status.Code(err), "status code")
 			require.True(t, finished, "stream was not finished")
 		})
 	}
