@@ -1,2 +1,7 @@
-# No ignored vulnerabilities: the previous CVE-2026-5588 and CVE-2026-0636
-# ignores are no longer needed and osv-scanner fails on unused ignore entries.
+[[IgnoredVulns]]
+id = "CVE-2026-5588"
+reason = "Client API does not perform signature verification"
+
+[[IgnoredVulns]]
+id = "CVE-2026-0636"
+reason = "Client API does not perform LDAP queries"
