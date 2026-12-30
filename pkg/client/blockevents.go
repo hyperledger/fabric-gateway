@@ -75,23 +75,10 @@ func (events *FilteredBlockEventsRequest) Events(ctx context.Context, opts ...gr
 	}
 
 	results := make(chan *peer.FilteredBlock)
-	go func() {
-		defer close(results)
-
-		for {
-			response, err := eventsClient.Recv()
-			result := response.GetFilteredBlock()
-			if err != nil || result == nil {
-				return
-			}
-
-			select {
-			case results <- result:
-			case <-ctx.Done():
-				return
-			}
-		}
-	}()
+	go deliverBlockEvents(ctx, results, func() (*peer.FilteredBlock, error) {
+		response, err := eventsClient.Recv()
+		return response.GetFilteredBlock(), err
+	})
 
 	return results, nil
 }
@@ -113,23 +100,10 @@ func (events *BlockEventsRequest) Events(ctx context.Context, opts ...grpc.CallO
 	}
 
 	results := make(chan *common.Block)
-	go func() {
-		defer close(results)
-
-		for {
-			response, err := eventsClient.Recv()
-			result := response.GetBlock()
-			if err != nil || result == nil {
-				return
-			}
-
-			select {
-			case results <- result:
-			case <-ctx.Done():
-				return
-			}
-		}
-	}()
+	go deliverBlockEvents(ctx, results, func() (*common.Block, error) {
+		response, err := eventsClient.Recv()
+		return response.GetBlock(), err
+	})
 
 	return results, nil
 }
@@ -151,23 +125,27 @@ func (events *BlockAndPrivateDataEventsRequest) Events(ctx context.Context, opts
 	}
 
 	results := make(chan *peer.BlockAndPrivateData)
-	go func() {
-		defer close(results)
-
-		for {
-			response, err := eventsClient.Recv()
-			result := response.GetBlockAndPrivateData()
-			if err != nil || result == nil {
-				return
-			}
-
-			select {
-			case results <- result:
-			case <-ctx.Done():
-				return
-			}
-		}
-	}()
+	go deliverBlockEvents(ctx, results, func() (*peer.BlockAndPrivateData, error) {
+		response, err := eventsClient.Recv()
+		return response.GetBlockAndPrivateData(), err
+	})
 
 	return results, nil
+}
+
+func deliverBlockEvents[T any](ctx context.Context, results chan<- *T, readEvent func() (*T, error)) {
+	defer close(results)
+
+	for {
+		result, err := readEvent()
+		if err != nil || result == nil {
+			return
+		}
+
+		select {
+		case results <- result:
+		case <-ctx.Done():
+			return
+		}
+	}
 }
