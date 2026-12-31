@@ -2,7 +2,6 @@
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/7278/badge)](https://www.bestpractices.dev/projects/7278)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/hyperledger/fabric-gateway/badge)](https://scorecard.dev/viewer/?uri=github.com/hyperledger/fabric-gateway)
-[![Go Report Card](https://goreportcard.com/badge/github.com/hyperledger/fabric-gateway)](https://goreportcard.com/report/github.com/hyperledger/fabric-gateway)
 
 For information on using the Fabric Gateway, including client API documentation, please visit the [Fabric Gateway documentation](https://hyperledger.github.io/fabric-gateway/).
 
@@ -26,8 +25,8 @@ This repository comprises three functionally equivalent client APIs, written in 
 build these components, the following need to be installed and available in the PATH:
 
 - [Go 1.26+](https://go.dev/)
-- [Node 18+](https://nodejs.org/)
-- [Java 11+](https://adoptium.net/)
+- [Node 22+](https://nodejs.org/)
+- [Java 17+](https://adoptium.net/)
 - [Docker](https://www.docker.com/)
 - [Make](https://www.gnu.org/software/make/)
 - [Maven](https://maven.apache.org/)
@@ -86,4 +85,4 @@ is used across all three client language implementations to ensure consistency o
 
 ### Documentation
 
-The documentation site is built using [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). Documentation build configuration is in [mkdocs.yml](mkdocs.yml), and the site content is in the [docs](docs) folder.
+The documentation site is built using [Zensical](https://zensical.org/). Documentation build configuration is in [zensical.toml](zensical.toml), and the site content is in the [docs](docs) folder.
