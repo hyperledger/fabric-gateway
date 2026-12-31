@@ -153,9 +153,7 @@ $(OSV_SCANNER):
 
 .PHONY: scan-go-osv-scanner
 scan-go-osv-scanner: $(OSV_SCANNER)
-	echo "GoVersionOverride = '$$(go env GOVERSION | sed -e 's/^go//' -e 's/-.*//')'" > '$(TMPDIR)/osv-scanner.toml' && \
-		if [ -r '$(BASE_DIR)/osv-scanner.toml' ]; then cat '$(BASE_DIR)/osv-scanner.toml' >> '$(TMPDIR)/osv-scanner.toml'; fi && \
-		$(OSV_SCANNER) scan source --config='$(TMPDIR)/osv-scanner.toml' --lockfile='$(BASE_DIR)/go.mod' $(OSV_SCANNER_ARGS)
+	$(OSV_SCANNER) scan source --lockfile='$(BASE_DIR)/go.mod' $(OSV_SCANNER_ARGS)
 
 .PHONY: scan-node
 scan-node: scan-node-osv-scanner
