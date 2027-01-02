@@ -7,6 +7,7 @@
 import * as grpc from '@grpc/grpc-js';
 import { common, gateway, peer } from '@hyperledger/fabric-protos';
 import { it, jest } from '@jest/globals';
+import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -357,7 +358,7 @@ function fakeUnaryCall<ResponseType>(err: grpc.ServiceError | undefined, respons
         setImmediate(() => {
             callback(err ?? null, response);
         });
-        return {} as grpc.ClientUnaryCall;
+        return new EventEmitter() as grpc.ClientUnaryCall;
     };
 }
 

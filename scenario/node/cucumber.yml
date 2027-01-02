@@ -1,0 +1,5 @@
+default:
+  format:
+    - pretty
+  require:
+    - "dist/**/*.js"
