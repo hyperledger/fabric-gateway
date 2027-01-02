@@ -104,9 +104,8 @@ export class GatewayContext {
         this.#chaincodeEventListeners.set(listenerName, listener);
     }
 
-    async nextChaincodeEvent(listenerName: string): Promise<ChaincodeEvent> {
-        const event: ChaincodeEvent = await this.getChaincodeEventListener(listenerName).next();
-        return event;
+    nextChaincodeEvent(listenerName: string): Promise<ChaincodeEvent> {
+        return this.getChaincodeEventListener(listenerName).next();
     }
 
     async listenForBlockEvents(listenerName: string, options?: BlockEventsOptions): Promise<void> {
@@ -130,8 +129,8 @@ export class GatewayContext {
         this.#blockEventListeners.set(listenerName, listener);
     }
 
-    async nextBlockEvent(listenerName: string): Promise<unknown> {
-        return await this.getBlockEventListener(listenerName).next();
+    nextBlockEvent(listenerName: string): Promise<unknown> {
+        return this.getBlockEventListener(listenerName).next();
     }
 
     async listenForFilteredBlockEvents(listenerName: string, options?: BlockEventsOptions): Promise<void> {
@@ -157,9 +156,8 @@ export class GatewayContext {
         this.#filteredBlockEventListeners.set(listenerName, listener);
     }
 
-    async nextFilteredBlockEvent(listenerName: string): Promise<unknown> {
-        const event = await this.getFilteredBlockEventListener(listenerName).next();
-        return event;
+    nextFilteredBlockEvent(listenerName: string): Promise<unknown> {
+        return this.getFilteredBlockEventListener(listenerName).next();
     }
     async listenForBlockAndPrivateDataEvents(listenerName: string, options?: BlockEventsOptions): Promise<void> {
         this.closeBlockAndPrivateDataEvents(listenerName);
@@ -186,8 +184,8 @@ export class GatewayContext {
         this.#blockAndPrivateDataEventListeners.set(listenerName, listener);
     }
 
-    async nextBlockAndPrivateDataEvent(listenerName: string): Promise<unknown> {
-        return await this.getBlockAndPrivateDataEventListener(listenerName).next();
+    nextBlockAndPrivateDataEvent(listenerName: string): Promise<unknown> {
+        return this.getBlockAndPrivateDataEventListener(listenerName).next();
     }
 
     close(): void {

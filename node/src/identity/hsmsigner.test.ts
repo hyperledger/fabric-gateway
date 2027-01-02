@@ -94,7 +94,7 @@ describe('When using an HSM Signer', () => {
         mocks.C_GetSlotList.mockReturnValue([slot1, slot2]);
         mocks.C_OpenSession.mockReturnValue(mockSession);
         mocks.C_FindObjects.mockReturnValue([mockPrivateKeyHandle]);
-        mocks.C_SignAsync.mockImplementation((session: Buffer, digest: Buffer, buffer: Buffer) => {
+        mocks.C_SignAsync.mockImplementation((session: Buffer, digest, buffer) => {
             const signature = p256.sign(digest, privateKey, { format: 'compact', prehash: false });
             signature.forEach((b, i) => buffer.writeUInt8(b, i));
             // Return buffer of exactly signature length regardless of supplied buffer size
@@ -201,13 +201,11 @@ describe('When using an HSM Signer', () => {
     });
 
     it('Ignores already logged in errors at login time', () => {
-        const alreadyLoggedInError: Pkcs11Error = {
-            code: pkcs11js.CKR_USER_ALREADY_LOGGED_IN,
-            message: 'CKR_USER_ALREADY_LOGGED_IN',
-            nativeStack: '[Native]',
-            method: 'C_Login',
-            name: 'error',
-        };
+        const alreadyLoggedInError = new Pkcs11Error(
+            'CKR_USER_ALREADY_LOGGED_IN',
+            pkcs11js.CKR_USER_ALREADY_LOGGED_IN,
+            'C_Login',
+        );
         mocks.C_Login.mockImplementation(() => {
             throw alreadyLoggedInError;
         });

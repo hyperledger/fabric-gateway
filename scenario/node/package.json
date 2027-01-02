@@ -8,8 +8,8 @@
     "scripts": {
         "build": "npm run clean && npm run compile && npm run lint && npm run format",
         "clean": "rm -rf dist",
-        "cucumber": "NODE_OPTIONS='--enable-source-maps' cucumber-js --format cucumber-console-formatter --require 'dist/**/*.js' ../features",
-        "cucumber:no-hsm": "NODE_OPTIONS='--enable-source-maps' cucumber-js --tags 'not @hsm' --format cucumber-console-formatter --require 'dist/**/*.js' ../features",
+        "cucumber": "NODE_OPTIONS='--enable-source-maps' cucumber-js ../features",
+        "cucumber:no-hsm": "NODE_OPTIONS='--enable-source-maps' cucumber-js --tags 'not @hsm' ../features",
         "compile": "tsc",
         "format": "prettier '**/*.{mj,cj,j,t}s' --check",
         "format:fix": "prettier '**/*.{mj,cj,j,t}s' --write",
@@ -26,19 +26,20 @@
     },
     "devDependencies": {
         "@cucumber/cucumber": "^13.3.0",
-        "@tsconfig/node22": "^22.0.6",
-        "@types/node": "^22.20.5",
-        "@typescript/native": "npm:typescript@~7.0.2",
-        "cucumber-console-formatter": "^1.0.0",
-        "eslint": "^10.12.0",
-        "eslint-config-prettier": "^10.1.2",
+        "@tsconfig/node22": "^22.0.8",
+        "@types/node": "^22.20.8",
+        "@typescript/native": "npm:typescript@~7.1.2",
+        "eslint": "^10.17.0",
+        "eslint-config-prettier": "^10.3.0",
         "expect": "^30.5.2",
-        "prettier": "^3.9.9",
+        "prettier": "^3.10.3",
+        "ts-jest": "^29.4.16",
         "typescript": "npm:@typescript/typescript6@~6.0.3",
-        "typescript-eslint": "^8.71.1"
+        "typescript-eslint": "^8.79.0"
     },
     "allowScripts": {
         "pkcs11js": true,
-        "protobufjs": false
+        "protobufjs": false,
+        "@parcel/watcher": true
     }
 }
