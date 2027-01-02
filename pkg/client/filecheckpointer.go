@@ -25,6 +25,16 @@ type checkpointState struct {
 
 // NewFileCheckpointer creates a properly initialized FileCheckpointer.
 func NewFileCheckpointer(name string) (*FileCheckpointer, error) {
+	checkpointer, err := newFileCheckpointer(name)
+	if err != nil {
+		return nil, err
+	}
+	return checkpointer, nil
+}
+
+// newFileCheckpointer creates a FileCheckpointer. If an error occurs after the checkpoint file is opened, the file is
+// closed and the checkpointer is returned along with the error.
+func newFileCheckpointer(name string) (*FileCheckpointer, error) {
 	file, err := os.OpenFile(name, os.O_RDWR|os.O_CREATE, 0600) //#nosec G304 G703 -- Caller responsible for safe file name
 	if err != nil {
 		return nil, err
@@ -39,13 +49,13 @@ func NewFileCheckpointer(name string) (*FileCheckpointer, error) {
 		decoder := json.NewDecoder(file)
 		if err := decoder.Decode(checkpointer.state); err != nil {
 			_ = file.Close()
-			return nil, err
+			return checkpointer, err
 		}
 	}
 
 	if err := checkpointer.save(); err != nil {
 		_ = file.Close()
-		return nil, err
+		return checkpointer, err
 	}
 
 	return checkpointer, nil
