@@ -1,11 +1,11 @@
 module github.com/hyperledger/fabric-gateway
 
-go 1.26.0
+go 1.27.5
 
 require (
 	github.com/cucumber/godog v0.16.0
 	github.com/google/go-cmp v0.7.0
-	github.com/hyperledger/fabric-protos-go-apiv2 v0.3.7
+	github.com/hyperledger/fabric-protos-go-apiv2 v0.3.8
 	github.com/miekg/pkcs11 v1.1.2
 	github.com/spf13/pflag v1.1.0
 	github.com/stretchr/testify v1.12.1
@@ -26,5 +26,5 @@ require (
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20260921155816-b14227669459 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261208174415-ec42e8b014cb // indirect
 )
