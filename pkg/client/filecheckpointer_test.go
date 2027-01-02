@@ -76,14 +76,49 @@ func TestFileCheckpointer(t *testing.T) {
 		require.NoError(t, err, "WriteString")
 		require.NoError(t, file.Close(), "Close")
 
-		_, err = NewFileCheckpointer(file.Name())
+		checkpointer, err := NewFileCheckpointer(file.Name())
 
 		require.Error(t, err)
+		require.Nil(t, checkpointer)
 	})
 
 	t.Run("error checkpointing to non-writable file location", func(t *testing.T) {
-		_, err := NewFileCheckpointer(path.Join(tempDir, "NON_EXISTENT_DIR", "FILE"))
+		checkpointer, err := NewFileCheckpointer(path.Join(tempDir, "NON_EXISTENT_DIR", "FILE"))
 
 		require.Error(t, err)
+		require.Nil(t, checkpointer)
+	})
+
+	t.Run("file is closed after error reading non-JSON file", func(t *testing.T) {
+		fileName := NonExistentFileName(t, tempDir)
+		require.NoError(t, os.WriteFile(fileName, []byte("I AM NOT JSON DATA"), 0600), "WriteFile")
+
+		checkpointer, err := newFileCheckpointer(fileName)
+
+		require.Error(t, err)
+		require.NotNil(t, checkpointer)
+		_, statErr := checkpointer.file.Stat()
+		require.ErrorIs(t, statErr, os.ErrClosed)
+	})
+
+	t.Run("file is closed after error reading invalid checkpoint JSON from file", func(t *testing.T) {
+		fileName := NonExistentFileName(t, tempDir)
+		require.NoError(t, os.WriteFile(fileName, []byte(`{"blockNumber":"1"}`), 0600), "WriteFile")
+
+		checkpointer, err := newFileCheckpointer(fileName)
+
+		require.Error(t, err)
+		require.NotNil(t, checkpointer)
+		_, statErr := checkpointer.file.Stat()
+		require.ErrorIs(t, statErr, os.ErrClosed)
+	})
+
+	t.Run("file is open after successful creation", func(t *testing.T) {
+		checkpointer, err := newFileCheckpointer(NonExistentFileName(t, tempDir))
+		require.NoError(t, err)
+		t.Cleanup(func() { _ = checkpointer.Close() })
+
+		_, statErr := checkpointer.file.Stat()
+		require.NoError(t, statErr)
 	})
 }
